@@ -5,6 +5,8 @@
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
+    "encode-sa-b64": "node scripts/encode-service-account-b64.js",
+    "test-sa-token": "node scripts/test-sa-token.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

@@ -180,3 +180,5 @@ The process needs Google credentials on the **server** (not your laptop path).
 Also configure domain-wide delegation / calendar sharing / refresh token env vars as needed for each `access` mode.
 
 Restart the Node process after changing env or key files.
+
+If Google returns **`Token exchange failed: Invalid JWT Signature`**, the service account **private key** in `GOOGLE_SERVICE_ACCOUNT_JSON` was likely corrupted in the host UI (newlines / escaping). Use **`GOOGLE_SERVICE_ACCOUNT_JSON_B64`** instead, or redeploy with the latest code (PEM normalization). Create a **new** key in GCP if the pasted value was ever truncated.

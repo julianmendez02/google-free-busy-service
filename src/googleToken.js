@@ -22,7 +22,8 @@ async function getAccessToken(serviceAccount, opts = {}) {
     return cached.accessToken;
   }
 
-  const iat = now;
+  // Small negative skew helps if container clock is slightly behind Google.
+  const iat = now - 90;
   const exp = now + 3600;
   /** @type {Record<string, unknown>} */
   const payload = {

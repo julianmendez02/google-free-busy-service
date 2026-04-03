@@ -15,6 +15,19 @@ npm start
 
 See **[API.md](./API.md)** for endpoints, `participants` format, and curl examples.
 
+## Railway / hosting: `GOOGLE_SERVICE_ACCOUNT_JSON_B64`
+
+The app already reads this variable (see `src/loadServiceAccount.js`). Generate a one-line value from your local key file:
+
+```bash
+cd /Users/dapti/google-free-busy-service
+npm run encode-sa-b64 | pbcopy
+```
+
+In Railway → Variables add **`GOOGLE_SERVICE_ACCOUNT_JSON_B64`** and paste. Remove **`GOOGLE_SERVICE_ACCOUNT_JSON`** if you switch to B64. Redeploy.
+
+Optional custom path: `npm run encode-sa-b64 -- /path/to/key.json`
+
 ## Security
 
 Do **not** commit `.env`, `service-account.json`, `oauth-client.json`, or private keys. This repo’s `.gitignore` excludes them; rotate any key that was ever committed or pasted in chat.
